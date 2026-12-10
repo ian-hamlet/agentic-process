@@ -114,7 +114,10 @@ gh repo create <owner>/<repo> --public --add-readme --clone
 cd <repo>
 git checkout -b develop
 git push -u origin develop
+gh repo edit <owner>/<repo> --default-branch develop
 ```
+
+`develop` is the default branch, so pull requests open into it and new clones start on it. `main` only receives releases from `develop`.
 
 **Protect `main` and `develop`.** Agents never merge; GitHub enforces that. On GitHub Free this works only for **public** repositories (private ones need GitHub Pro, Team or Enterprise).
 
@@ -137,7 +140,7 @@ done
 - `required_approving_review_count: 0`: GitHub does not let you approve your own PR; the PR is still required and you still merge it.
 - No required check yet: the CI `gate` check arrives with `/aep:frame`.
 
-**After the first green CI run**, require the `gate` check: run the same loop with `"required_status_checks": { "strict": true, "contexts": ["gate"] }`.
+**After the first green CI run** (the `/aep:frame` pull request), require the `gate` check: run the same loop with `"required_status_checks": { "strict": false, "contexts": ["gate"] }`. (`strict: true` would also make every branch catch up with `develop` before merging; turn it on if several people or agents merge in parallel.)
 
 ## 7. Bring in the process
 

@@ -44,8 +44,11 @@ Run `python3 scripts/process/traceability.py` and `python3 scripts/process/doc_d
 Commit `chore(process): adopt AEP v<version>`. Do not push.
 
 Tell the human, as a short numbered list:
-1. Push the branch (`git push -u origin chore/aep-frame`), open a PR into `develop`, watch the `gate` check, and merge it.
-2. If branch protection is not yet set on `develop` and `main`, set it (SETUP.md section 6).
+1. Push the branch (`git push -u origin chore/aep-frame`), open a PR into `develop` (`gh pr create --base develop`), watch the `gate` check, and merge it.
+2. Check the repository set-up, and give the human the commands for anything missing (SETUP.md section 6); do not change these settings yourself:
+   - the default branch is `develop` (`gh repo view --json defaultBranchRef`),
+   - `develop` and `main` are protected,
+   - once this PR's `gate` check has passed, `gate` is a required check on both.
 3. Next: `/aep:problem` to define the problem, or `/aep:adopt` if the repository already has code.
 
 ## Upgrade
