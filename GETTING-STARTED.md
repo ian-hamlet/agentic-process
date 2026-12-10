@@ -50,7 +50,7 @@ Everything is plain Markdown in git, so documents are reviewed, versioned and me
 
 ## Starting a new project
 
-A printable step-by-step version, with questions to think about beforehand, is in [START-HERE.md](START-HERE.md).
+A printable step-by-step version, from cloning agentic-process to the first feature, with questions to think about beforehand, is in [START-HERE.md](START-HERE.md).
 
 1. **Set up your machine** once: [SETUP.md](SETUP.md), section 1 (macOS) or 2 (Windows), then 3 to 5.
 2. **Create the repository** with a `develop` branch and protect `main` and `develop`: SETUP.md section 6. If the client's constraints will be confidential, make the repository private (and use a paid GitHub plan for branch protection).
