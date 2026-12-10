@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.1 — 2026-12-10
+
+**Guard rails and fixes from a review.** No real project has run v0.6 yet; these come from reading the plugin and testing its hooks, not from a metric or incident.
+
+- **Guard hook (C09, C10)**: agents can no longer merge pull requests (`gh pr merge`, the GitHub merge API or GraphQL) or change branch protection. Pushes to protected branches are caught with `git -C`, refspecs such as `x:refs/heads/develop`, `+` refspecs, `--all`/`--mirror` and combined flags (`-uf`). A `git checkout`/`git switch` earlier in the same command now counts. Also blocked: `--no-verify`, `git pull` on a protected branch, and deleting or moving one. The hook now also covers Grep, Glob and NotebookEdit for `.env` and `secrets/`.
+- **Foundation merge**: approved problem and constraints must be merged into `develop` before `/aep:platform`, which starts from `develop`. `/aep:approve` says so, `/aep:platform` checks approvals on `develop`, `/aep:platform apply` stays on the branch holding ADR-001, and `/aep:status` shows a "Merge foundations" stage. `/aep:adopt` keeps its work on `chore/aep-adopt`.
+- **Traceability and next ID** find AC IDs after an underscore (`test_AC_001_x`, needed for pytest and similar).
+- **.NET CI gate** reads `coverage_threshold` and source paths from `process/config.json` instead of repeating them.
+- Skill headings use the v0.6 stage numbers; section references and the rule range in the `RULES.md` template are corrected; PLAYBOOK.md lists where it differs from PROCESS.md.
+- The plugin repository has tests (`tests/`, standard-library `unittest`), CI and a `CLAUDE.md`.
+- Upgrading from 0.6.0: update the plugin (`git pull`, then `/plugin marketplace update agentic-process`) and run `/aep:frame upgrade` to refresh `scripts/process/` and, for .NET projects, `.github/workflows/ci.yml`.
+
 ## 0.6.0 — 2026-11-27
 
 **Problem first.** The problem and its target constraints are defined and approved before any platform is chosen; the platform is chosen, as ADR-001, before any feature is built.
