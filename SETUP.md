@@ -73,23 +73,24 @@ gh auth login          # GitHub.com → HTTPS → log in with a web browser
 gh auth status         # check
 ```
 
-## 4. The AEP plugin repository
+## 4. The AEP plugin repository (both)
 
-Once, by its owner:
+Clone it once (macOS path shown; on Windows use e.g. `C:\dev\agentic-process`):
+
+```bash
+mkdir -p ~/development && cd ~/development
+git clone https://github.com/ian-hamlet/agentic-process.git
+```
+
+Keep it current and on `develop`; Claude Code loads the plugin from whatever is checked out here:
 
 ```bash
 cd ~/development/agentic-process
-gh repo create <owner>/agentic-process --private --source . --remote origin
-git push -u origin main develop
+git switch develop
+git pull
 ```
 
-Everyone else (macOS path shown; on Windows use e.g. `C:\dev\agentic-process`):
-
-```bash
-git clone https://github.com/<owner>/agentic-process.git ~/development/agentic-process
-```
-
-A private repository must be shared with each team member (GitHub → Settings → Collaborators, or an organisation team).
+Check: `ls ~/development/agentic-process/START-HERE.md` shows the file. After each `git pull`, start a new Claude Code session.
 
 ## 5. Install the plugin in Claude Code (both)
 
@@ -102,7 +103,7 @@ In a Claude Code session (the VS Code panel or a terminal):
 
 On Windows, give the Windows path of the clone, e.g. `/plugin marketplace add C:\dev\agentic-process`.
 
-Restart the session, then type `/aep:` and check that the skills appear. To update later: `git pull` in the plugin repository, then `/plugin marketplace update agentic-process`.
+Restart the session, then type `/aep:` and check that the skills appear. To update later: `git pull` in the plugin repository (section 4), then start a new Claude Code session; if the commands do not change, run `/plugin marketplace update agentic-process`.
 
 ## 6. Create a project repository
 
