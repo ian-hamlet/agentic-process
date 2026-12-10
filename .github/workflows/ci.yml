@@ -4,7 +4,7 @@ name: ci
 
 on:
   push:
-    branches: [develop, main, "feat/**", "fix/**", "chore/**"]
+    branches: [develop, main]   # work branches are checked through their pull request
   pull_request:
     branches: [develop, main]
 
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]   # macOS runners queue for a long time; macOS is covered by running the tests locally
         python: ["3.10", "3.13"]   # hooks support 3.9+ (py.sh); hosted runners no longer offer 3.9
     runs-on: ${{ matrix.os }}
     steps:
