@@ -4,7 +4,7 @@ description: Draft an AEP iteration retrospective from metrics, records, review 
 argument-hint: "[iteration number]"
 disable-model-invocation: true
 ---
-# /aep:retro — stage 7
+# /aep:retro — stage 11 (Retrospective)
 
 The plugin root is `<this skill's base directory>/../..`. The template is `templates/retro.md`.
 

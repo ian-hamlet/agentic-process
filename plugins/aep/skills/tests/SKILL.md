@@ -3,7 +3,7 @@ name: tests
 description: Write the failing tests for an approved AEP test plan (the red phase of TDD), using the independent test-author agent, and commit them. Use after /aep:approve test-plan.
 argument-hint: "SPEC-nnn"
 ---
-# /aep:tests — stage 3 (Test first)
+# /aep:tests — stage 7 (Test first)
 
 The plugin root is `<this skill's base directory>/../..`. Stack conventions are in `profiles/<stack>/profile.md`.
 

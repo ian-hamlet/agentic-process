@@ -3,9 +3,9 @@ name: test-plan
 description: Write the test plan for an approved AEP spec, mapping every acceptance criterion to named test cases with level, technique and data, then stop for human approval. Use after /aep:approve spec.
 argument-hint: "SPEC-nnn"
 ---
-# /aep:test-plan — stage 2 (Plan tests)
+# /aep:test-plan — stage 6 (Plan tests)
 
-The plugin root is `<this skill's base directory>/../..`. The template is `templates/test-plan.md`. Test rules are in `process/PROCESS.md` section 4. Stack conventions are in `profiles/<stack>/profile.md` (`stack` from `process/config.json`).
+The plugin root is `<this skill's base directory>/../..`. The template is `templates/test-plan.md`. Test rules are in `process/PROCESS.md` section 5. Stack conventions are in `profiles/<stack>/profile.md` (`stack` from `process/config.json`).
 
 ## 1. Preconditions
 - `docs/specs/SPEC-nnn-*/spec.md` has `status: approved`. If not, stop and point to `/aep:approve spec SPEC-nnn`.

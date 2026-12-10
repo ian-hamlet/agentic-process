@@ -3,7 +3,7 @@ name: platform
 description: Choose the implementation platform from the approved problem definition and target constraints - compare candidates in ADR-001 for human acceptance - and then, with "apply", install the chosen stack profile, CI gate, skeleton and architecture documents. Use after /aep:approve problem and /aep:approve constraints.
 argument-hint: "[apply]"
 ---
-# /aep:platform — stage 3 (Platform selection)
+# /aep:platform — stages 3 and 4 (Platform selection and apply)
 
 The plugin root is `<this skill's base directory>/../..`. Templates: `templates/adr-platform.md`, `templates/overview.md`. Available stack profiles: `profiles/README.md` (the catalogue) and each `profiles/<name>/profile.md`.
 

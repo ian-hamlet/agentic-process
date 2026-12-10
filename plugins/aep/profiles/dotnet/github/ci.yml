@@ -1,4 +1,4 @@
-# AEP automated gate for .NET (process stage 6). Every step is required for merge.
+# AEP automated gate for .NET (rules C01-C07, C11, C12). Every step is required for merge.
 # Set branch protection on develop and main to require the "gate" check.
 name: ci
 
@@ -16,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DOTNET_NOLOGO: true
-      COVERAGE_THRESHOLD: 80   # keep equal to coverage_threshold in process/config.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +29,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Read process/config.json (coverage threshold, source paths)
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json
+          cfg = json.load(open("process/config.json", encoding="utf-8"))
+          print("COVERAGE_THRESHOLD=%s" % cfg.get("coverage_threshold", 80))
+          print("SOURCE_PATHS=%s" % " ".join(cfg.get("paths", {}).get("source", ["src"])))
+          PY
+
       - name: Restore
         run: dotnet restore
 
@@ -41,8 +49,8 @@ jobs:
 
       - name: No placeholders in source (C07)
         run: |
-          if grep -rnE "TODO|FIXME|NotImplementedException" --include="*.cs" src; then
-            echo "::error::Placeholders found in src/ (rule C07)"; exit 1
+          if grep -rnE "TODO|FIXME|NotImplementedException" --include="*.cs" $SOURCE_PATHS; then
+            echo "::error::Placeholders found in $SOURCE_PATHS (rule C07)"; exit 1
           fi
 
       - name: Tests with coverage

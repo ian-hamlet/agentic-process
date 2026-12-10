@@ -3,7 +3,7 @@ name: review
 description: Run focused, independent AEP reviews (correctness, tests, security, architecture) on the current branch's changes in parallel, file findings as records and update the review matrix. Use after /aep:implement, or with "all" before a release.
 argument-hint: "[all]"
 ---
-# /aep:review — stage 5 (Focused review)
+# /aep:review — stage 9 (Focused review)
 
 The plugin root is `<this skill's base directory>/../..`. Checklists are in `lenses/`.
 

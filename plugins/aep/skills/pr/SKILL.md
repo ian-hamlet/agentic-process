@@ -4,7 +4,7 @@ description: Finish an AEP work item - check it is done, add the metrics row, pu
 argument-hint: "[SPEC-nnn]"
 disable-model-invocation: true
 ---
-# /aep:pr — stage 6 (Pull request)
+# /aep:pr — stage 10 (Pull request)
 
 Agents never merge. This skill prepares everything so the human's merge decision is quick and well informed.
 
