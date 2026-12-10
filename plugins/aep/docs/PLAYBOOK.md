@@ -10,6 +10,13 @@ How to set up a repository, a team of AI agents and automated quality gates so t
 
 > Source: https://claude.ai/artifact/VtsnFxZS51UhGCZYJLsfrc (converted to Markdown 27 November 2026)
 
+> **This playbook is the reasoning, kept as written for v0.2. Where it differs from [PROCESS.md](../process/PROCESS.md), PROCESS.md is the process.** The main differences since v0.2:
+> - Work starts with the problem and target constraints (`docs/product/problem.md`, `constraints.md`), not `vision.md`, and ADR-001 chooses the platform after them (`ADR-001-platform.md`).
+> - Specs and test plans live together in `docs/specs/SPEC-nnn-slug/`, not `docs/product/specs/`; the human approves a separate test plan rather than a test list.
+> - The process files ship in the `aep` plugin (skills, agents, lenses, hooks); a project keeps only `process/config.json`, `RULES.md` and `experiments/`.
+> - Branches: `main`, `develop`, `feat/`, `fix/`, `chore/`; agents never merge.
+> - Not yet implemented: the docs-keeper and red-team agents, `hypotheses.md` and the PostToolUse format hook.
+
 ## Contents
 
 1. [Purpose and use](#1-purpose-and-how-to-use-this-document)

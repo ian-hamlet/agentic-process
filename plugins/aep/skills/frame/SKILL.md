@@ -6,7 +6,7 @@ disable-model-invocation: true
 ---
 # /aep:frame — stage 0
 
-The plugin root is two directories above this skill's base directory (`<base>/../..`). It holds `process/PROCESS.md`, `templates/`, `scripts/`, `lenses/` and `profiles/`. Read `process/PROCESS.md` sections 2 and 5–8 before starting.
+The plugin root is two directories above this skill's base directory (`<base>/../..`). It holds `process/PROCESS.md`, `templates/`, `scripts/`, `lenses/` and `profiles/`. Read `process/PROCESS.md` sections 2, 6, 8 and 9 before starting.
 
 Framing installs the **process**, not a platform. No language, framework or project structure is chosen here: that happens in `/aep:platform`, after the problem and constraints are defined. If the argument is `upgrade`, skip to **Upgrade** at the end.
 

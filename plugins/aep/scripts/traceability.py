@@ -9,7 +9,8 @@ For every spec in the specs directory (default docs/specs/SPEC-nnn-slug/):
 
 A spec's ACs are list items that start with the ID, e.g. "- **AC-001**: Given ...".
 They belong to the nearest REQ heading above them, e.g. "### REQ-001: The system shall ...".
-Tests reference an AC as AC-001 or AC_001 anywhere in a test file.
+Tests reference an AC as AC-001 or AC_001 anywhere in a test file, including after an
+underscore (test_AC_001_x), but not inside a longer word (XAC_001).
 
 Usage:
   python3 scripts/process/traceability.py             # check, exit 1 on failure
@@ -25,7 +26,7 @@ from collections import OrderedDict
 
 AC_DEF = re.compile(r"^\s*[-*]\s+\**(AC-\d{3})\b")
 REQ_DEF = re.compile(r"^#{2,6}\s+\**(REQ-\d{3})\b")
-AC_ANY = re.compile(r"\bAC[-_](\d{3})(?!\d)")
+AC_ANY = re.compile(r"(?<![A-Za-z0-9])AC[-_](\d{3})(?!\d)")  # also after _, as in test_AC_001_x
 SPEC_ID = re.compile(r"SPEC-\d{3}")
 ACTIVE = {"approved", "done"}
 SKIP_DIRS = {".git", "bin", "obj", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", "TestResults"}

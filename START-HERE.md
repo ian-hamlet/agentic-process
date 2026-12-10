@@ -72,7 +72,7 @@ Type the command in the Claude Code panel. **You** columns are your jobs.
 | 1 | `/aep:frame` | Installs the process: config, checks, hooks, CI. No technology yet. | Push the branch it names, open the PR on GitHub, merge it |
 | 2 | `/aep:problem` | Interviews you, writes `docs/product/problem.md` | Answer; read the file; correct it |
 | 3 | `/aep:constraints` | Interviews you about how it must be built, writes `constraints.md` | Answer; find out unknowns from the client |
-| 4 | `/aep:approve problem` then `/aep:approve constraints` | Checks completeness, records your approval | Confirm |
+| 4 | `/aep:approve problem` then `/aep:approve constraints` | Checks completeness, records your approval | Confirm; then push the branch it names, open the PR, merge it |
 | 5 | `/aep:platform` | Compares 2–3 platforms against your constraints, writes ADR-001 | Read the comparison; change the decision if you disagree |
 | 6 | `/aep:approve adr ADR-001` then `/aep:platform apply` | Installs the stack, skeleton project, full CI | Push, open PR, merge when CI is green |
 | 7 | `/aep:spec "<a must-have capability>"` | Drafts requirements with Given/When/Then criteria | Read, correct, then `/aep:approve spec SPEC-001` |

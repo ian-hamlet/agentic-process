@@ -3,9 +3,9 @@ name: spec
 description: Start an AEP work item by writing a spec with clear, testable requirements (REQ) and acceptance criteria (AC) on a new feature branch, then stop for human approval. Use when the human asks for a new feature, change or behaviour.
 argument-hint: "<what the feature or change should do>"
 ---
-# /aep:spec — stage 1 (Specify)
+# /aep:spec — stage 5 (Specify)
 
-The plugin root is `<this skill's base directory>/../..`. The spec template is `templates/spec.md`. Requirement rules are in `process/PROCESS.md` section 3.
+The plugin root is `<this skill's base directory>/../..`. The spec template is `templates/spec.md`. Requirement rules are in `process/PROCESS.md` section 4.
 
 ## 0. Preconditions
 Feature work starts only when the foundations are agreed (rule C15). Check, and if any fails say which and the command that fixes it, then stop:

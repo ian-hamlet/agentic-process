@@ -3,7 +3,7 @@ name: implement
 description: Make the failing AEP tests pass one acceptance criterion at a time using red-green-refactor, committing each step, then run the full local gate. Use after /aep:tests.
 argument-hint: "SPEC-nnn"
 ---
-# /aep:implement — stage 4 (Implement)
+# /aep:implement — stage 8 (Implement)
 
 The plugin root is `<this skill's base directory>/../..`.
 
