@@ -50,7 +50,7 @@ def main():
         "DEC": ["docs/records"],
     }[args.prefix]
 
-    pattern = re.compile(r"\b%s[-_](\d{3,})(?!\d)" % args.prefix)
+    pattern = re.compile(r"(?<![A-Za-z0-9])%s[-_](\d{3,})(?!\d)" % args.prefix)
     highest = 0
     for rel in where:
         base = root / rel

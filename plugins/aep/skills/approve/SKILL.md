@@ -41,9 +41,11 @@ Also ask roughly how many minutes they spent reviewing (options: 5, 15, 30, 60; 
 1. In the frontmatter set `status: approved` (`accepted` for an ADR), `approved_by:` the output of `git config user.name`, `approved_on:` today's date (YYYY-MM-DD), and the minutes given in `human_min` (problem, constraints), `human_min_spec` (spec) or `human_min_tests` (test plan).
 2. Commit on the current branch: `docs(<ID>): approve <target>`. If the current branch is `develop` or `main` (for foundation docs), create `chore/approve-<short-name>` first.
 3. Say what comes next:
-   - problem → `/aep:constraints` if constraints are not yet approved, otherwise `/aep:platform`
-   - constraints → `/aep:platform` (once the problem is approved too)
-   - ADR-001 → `/aep:platform apply`
+   - problem → `/aep:constraints` if constraints are not yet approved; otherwise the **foundation merge** below
+   - constraints → the **foundation merge** below (once the problem is approved too)
+   - ADR-001 → `/aep:platform apply`, on the same branch
    - spec → `/aep:test-plan SPEC-nnn`
    - test plan → `/aep:tests SPEC-nnn`
    - ADR or doc → continue where you were.
+
+**Foundation merge.** When problem and constraints are both approved, the branch that holds them (usually `chore/aep-problem`) must reach `develop` before `/aep:platform`, which starts from `develop`. Tell the human: push the branch (`git push -u origin <branch>`), open a PR into `develop`, merge it once the `gate` check is green, then run `/aep:platform`. Agents never merge.
