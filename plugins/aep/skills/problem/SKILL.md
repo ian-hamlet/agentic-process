@@ -11,7 +11,7 @@ The implementation is secondary to the problem. This stage produces a problem de
 
 ## 1. Preconditions
 - The repo is framed (`process/config.json` exists); otherwise point to `/aep:frame` and stop.
-- Clean working tree. From `develop`, create `chore/aep-problem`. If `docs/product/problem.md` already exists, this is a revision: say so and work on the existing file.
+- Clean working tree. From `develop`, create `chore/aep-problem` (when run from `/aep:adopt`, stay on `chore/aep-adopt`). If `docs/product/problem.md` already exists, this is a revision: say so and work on the existing file.
 
 ## 2. Interview
 Work in short rounds; use AskUserQuestion where there are sensible options, free text otherwise. At most four questions per round. Summarise what you heard after each round, so the human can correct it.

@@ -11,7 +11,7 @@ Constraints are requirements on **how** the solution may be built, set by the cl
 
 ## 1. Preconditions
 - `docs/product/problem.md` exists. It may still be a draft: constraints can be gathered while the problem is refined. If it does not exist, point to `/aep:problem` and stop.
-- Work on the same `chore/aep-problem` branch if it is still open, otherwise create `chore/aep-constraints` from `develop`.
+- Work on the same `chore/aep-problem` branch if it is still open (or `chore/aep-adopt` when adopting), otherwise create `chore/aep-constraints` from `develop`.
 
 ## 2. Confidentiality check
 Ask whether any constraint is confidential to the client. If yes, check the repository's visibility (`gh repo view --json visibility`). If it is public, stop and tell the human: confidential constraints must not be committed to a public repository. Offer to record them in a private location and keep only a non-confidential summary here.

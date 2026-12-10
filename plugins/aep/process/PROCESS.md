@@ -23,11 +23,11 @@ The author of a piece of work never reviews it.
 | 0 | Frame | `/aep:frame` | Process files, branch model, core CI gate and git hook (no platform) | Core gate green |
 | 0b | Adopt (existing code only) | `/aep:adopt` | As-built problem, constraints and ADR-001, then as-built specs | Human approvals as below |
 | 1 | Define the problem | `/aep:problem` | `docs/product/problem.md`: statement, users, outcomes, capabilities (CAP), quality attributes (QA), domain rules, information assets; draft invariants and threat-model assets | **Human approves problem** |
-| 2 | Target constraints | `/aep:constraints` | `docs/product/constraints.md`: CON entries across ten categories, each with source, hard/soft, how verified | **Human approves constraints** |
+| 2 | Target constraints | `/aep:constraints` | `docs/product/constraints.md`: CON entries across ten categories, each with source, hard/soft, how verified | **Human approves constraints**, then **human merges** problem and constraints into `develop` |
 | 3 | Choose the platform | `/aep:platform` | ADR-001: candidates, hard-constraint pass/fail, weighted scoring, decision | **Human accepts ADR-001** |
 | 4 | Apply the platform | `/aep:platform apply` | Stack profile installed: build tools, full CI gate, project skeleton, architecture overview, trust boundaries; each gate proven to fail when broken | Full gate green |
 
-Constraints may be gathered while the problem is still being refined, but both are approved before the platform is chosen. If the chosen platform has no AEP stack profile, writing one (in the plugin repository) is the next piece of work.
+Constraints may be gathered while the problem is still being refined, but both are approved, and merged into `develop`, before the platform is chosen. If the chosen platform has no AEP stack profile, writing one (in the plugin repository) is the next piece of work.
 
 ## 3. Feature work (repeats)
 

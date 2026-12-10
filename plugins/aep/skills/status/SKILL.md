@@ -9,7 +9,7 @@ Read-only. Do not change files.
 1. If `process/config.json` does not exist, say the repo is not framed and suggest `/aep:frame`. Stop.
 2. Gather:
    - current branch, and whether the tree is clean,
-   - **foundation stage**: status of `docs/product/problem.md`, `docs/product/constraints.md` (and open questions in each), ADR-001 status, and whether `process/config.json` has a `stack`. The first missing item is the project's stage: Problem → Constraints → Platform (propose) → Platform (apply) → Features,
+   - **foundation stage**: status of `docs/product/problem.md`, `docs/product/constraints.md` (and open questions in each), ADR-001 status, and whether `process/config.json` has a `stack`. Read each from `develop` (`git show develop:<path>`) as well as the current branch: a document approved only on an unmerged branch puts the project at "Merge foundations" (waiting on: human pushes, opens the PR and merges). The first missing item is the project's stage: Problem → Constraints → Merge foundations → Platform (propose) → Platform (apply) → Features,
    - `python3 scripts/process/traceability.py --matrix`,
    - for each `docs/specs/SPEC-*/`: spec status, test-plan status, whether a `test(SPEC-nnn)` commit exists (`git log --all --oneline --grep "test(SPEC-nnn)"`), whether its branch exists and is merged into `develop`,
    - open records with severity critical or high,
